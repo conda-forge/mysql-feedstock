@@ -1,7 +1,7 @@
 schema_version: 1
 
 context:
-  version: "9.7.4"
+  version: "26.10.0"
   major_minor: "${{ (version | split('.'))[:2] | join('.') }}"
 
 recipe:
@@ -10,7 +10,7 @@ recipe:
 
 source:
   url: https://cdn.mysql.com/Downloads/MySQL-${{ major_minor }}/mysql-${{ version }}.tar.gz
-  sha256: 9188eb1abec42b8ab8bb69948492f06258dd27e6aabd13e2d4c6197dbcde75b2
+  sha256: 984507622ddfa4d84ad23fc56ec5b5f18f4fda328af5a23e5f5b1a062301ea2c
   patches:
     - patches/0001-Make-installation-of-pdb-files-optional.patch
     - patches/0002-Fix-file-path-for-mysqlrouter.conf.sample-for-instal.patch
@@ -38,7 +38,7 @@ source:
     - patches/0024-Add-missing-cstdlib-includes.patch
 
 build:
-  number: 3
+  number: 0
 
 outputs:
   - staging:
