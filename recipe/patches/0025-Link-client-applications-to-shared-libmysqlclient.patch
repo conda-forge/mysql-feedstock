@@ -1,0 +1,77 @@
+From: conda-forge <conda-forge@users.noreply.github.com>
+Subject: [PATCH 25/25] Link client applications to shared libmysqlclient
+
+---
+ client/CMakeLists.txt                    | 22 +++++++++++-----------
+ client/migrate_keyring/CMakeLists.txt    |  2 +-
+ 2 files changed, 12 insertions(+), 12 deletions(-)
+
+diff --git a/client/CMakeLists.txt b/client/CMakeLists.txt
+--- a/client/CMakeLists.txt
++++ b/client/CMakeLists.txt
+@@ -38,3 +38,3 @@ MYSQL_ADD_EXECUTABLE(mysql
+   ${CMAKE_SOURCE_DIR}/sql-common/sql_string.cc
+-  LINK_LIBRARIES mysqlclient ${EDITLINE_LIBRARY}
++  LINK_LIBRARIES libmysql mysqlclient ${EDITLINE_LIBRARY}
+   )
+@@ -51,3 +51,3 @@ MYSQL_ADD_EXECUTABLE(mysqltest
+   ENABLE_EXPORTS
+-  LINK_LIBRARIES mysqlclient
++  LINK_LIBRARIES libmysql mysqlclient
+   )
+@@ -61,3 +61,3 @@ MYSQL_ADD_EXECUTABLE(mysqlcheck
+   multi_factor_passwordopt-vars.cc
+-  LINK_LIBRARIES mysqlclient
++  LINK_LIBRARIES libmysql mysqlclient
+   )
+@@ -66,3 +66,3 @@ MYSQL_ADD_EXECUTABLE(mysqldump
+   multi_option.cc
+-  LINK_LIBRARIES mysqlclient
++  LINK_LIBRARIES libmysql mysqlclient
+   )
+@@ -71,3 +71,3 @@ MYSQL_ADD_EXECUTABLE(mysqlimport
+   multi_factor_passwordopt-vars.cc
+-  LINK_LIBRARIES mysqlclient
++  LINK_LIBRARIES libmysql mysqlclient
+   )
+@@ -76,3 +76,3 @@ MYSQL_ADD_EXECUTABLE(mysqlshow
+   multi_factor_passwordopt-vars.cc
+-  LINK_LIBRARIES mysqlclient
++  LINK_LIBRARIES libmysql mysqlclient
+   )
+@@ -202,3 +202,3 @@ SET(MYSQLBINLOG_LIBRARIES
+   mysql_binlog_event
+-  mysqlclient
++  libmysql mysqlclient
+   )
+@@ -301,3 +301,3 @@ MYSQL_ADD_EXECUTABLE(mysqladmin
+   multi_factor_passwordopt-vars.cc
+-  LINK_LIBRARIES mysqlclient
++  LINK_LIBRARIES libmysql mysqlclient
+   )
+@@ -306,3 +306,3 @@ MYSQL_ADD_EXECUTABLE(mysqlslap
+   multi_factor_passwordopt-vars.cc
+-  LINK_LIBRARIES mysqlclient
++  LINK_LIBRARIES libmysql mysqlclient
+   )
+@@ -310,3 +310,3 @@ MYSQL_ADD_EXECUTABLE(mysql_config_editor
+   mysql_config_editor.cc
+-  LINK_LIBRARIES mysqlclient
++  LINK_LIBRARIES libmysql mysqlclient
+   )
+@@ -314,3 +314,3 @@ MYSQL_ADD_EXECUTABLE(mysql_secure_installation
+   mysql_secure_installation.cc
+-  LINK_LIBRARIES mysqlclient
++  LINK_LIBRARIES libmysql mysqlclient
+   )
+diff --git a/client/migrate_keyring/CMakeLists.txt b/client/migrate_keyring/CMakeLists.txt
+--- a/client/migrate_keyring/CMakeLists.txt
++++ b/client/migrate_keyring/CMakeLists.txt
+@@ -44,6 +44,6 @@ SET(MIGRATE_KEYRING_LIBRARIES
+   ${CMAKE_DL_LIBS}
+   minchassis
+   mysys
+-  mysqlclient
++  libmysql mysqlclient
+   OpenSSL::SSL OpenSSL::Crypto
+ )
